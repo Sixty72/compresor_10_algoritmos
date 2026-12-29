@@ -103,7 +103,3 @@ python3 tests/prueba_roundtrip.py
 ```
 
 En Windows también puedes usar `py tests/prueba_roundtrip.py`. La prueba genera cuatro entradas sintéticas y comprueba la recuperación de bytes con los diez algoritmos. Los archivos de prueba son temporales.
-
-## Alcance
-
-El proyecto está pensado para estudiar técnicas de compresión. Carga los archivos completos en memoria y no está diseñado para archivos que superen la memoria disponible. La compresión no cifra los datos.
