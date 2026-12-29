@@ -1,0 +1,17 @@
+# Compilación
+/build/
+/compresor
+/compresor.exe
+*.o
+*.obj
+*.pdb
+
+# Archivos generados por el programa
+*.tcmp
+*.restaurado
+
+# Sistema y herramientas
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

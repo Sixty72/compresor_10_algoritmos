@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configurar CMake",
+      "type": "process",
+      "command": "cmake",
+      "args": ["-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=Release"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Compilar compresor",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "build", "--config", "Release"],
+      "dependsOn": "Configurar CMake",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Ejecutar compresor",
+      "type": "process",
+      "command": "${workspaceFolder}/build/bin/Release/compresor",
+      "windows": {
+        "command": "${workspaceFolder}/build/bin/Release/compresor.exe"
+      },
+      "dependsOn": "Compilar compresor",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    }
+  ]
+}
